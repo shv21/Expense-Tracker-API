@@ -1,26 +1,4 @@
-<<<<<<< HEAD
-
-from fastapi import FastAPI
-from app.models import ExpenseCreate
-from app.services import save_expense
-
-app = FastAPI(title="Expense Tracker API")
-
-
-@app.get("/")
-def home():
-    return {"message": "Expense Tracker is running"}
-
-
-@app.post("/expenses")
-def create_expense(expense: ExpenseCreate):
-    saved_expense = save_expense(expense.model_dump())
-
-    return {
-        "message": "Expense saved successfully",
-        "expense": saved_expense
-    }
-=======
+import logging
 from contextlib import asynccontextmanager
 from datetime import date
 from typing import Optional, List
@@ -45,6 +23,20 @@ from app.analytics import (
     calculate_monthly_report,
     calculate_category_report,
 )
+
+
+class _SuppressProbeNoise(logging.Filter):
+    """Hide harmless 404 log lines from external tools probing /v1/models."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        args = getattr(record, "args", ())
+        for arg in args:
+            if isinstance(arg, str) and (arg == "/v1/models" or arg.startswith("/v1/models?")):
+                return False
+        return True
+
+
+logging.getLogger("uvicorn.access").addFilter(_SuppressProbeNoise())
 
 
 @asynccontextmanager
@@ -279,4 +271,3 @@ def export_expenses_csv(
             "Content-Type": "text/csv; charset=utf-8",
         },
     )
->>>>>>> e561903acb5e83c7dda99c8fa42e4f671c103cc6

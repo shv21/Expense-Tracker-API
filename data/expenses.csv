@@ -1,4 +1,1 @@
-id,title,amount,category
-string,0.0,string
-string,0.0,string
-samosa,70000000.0,food
+id,title,amount,category,date,notes

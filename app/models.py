@@ -1,12 +1,3 @@
-<<<<<<< HEAD
-from pydantic import BaseModel
-
-
-class ExpenseCreate(BaseModel):
-    title: str
-    amount: float
-    category: str
-=======
 import datetime as dt
 from typing import Optional, List
 from pydantic import BaseModel, Field, field_validator, ConfigDict
@@ -140,4 +131,3 @@ class StatisticsResponse(BaseModel):
 class MessageResponse(BaseModel):
     message: str
     success: bool = True
->>>>>>> e561903acb5e83c7dda99c8fa42e4f671c103cc6
