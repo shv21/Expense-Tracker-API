@@ -12,9 +12,10 @@ def home():
 
 
 @app.post("/expenses")
-def create_expenses(expense: ExpenseCreate):
-    return {
-        "message": "Expense received",
-        "expense": expense
-    }
+def create_expense(expense: ExpenseCreate):
+    saved_expense = save_expense(expense.model_dump())
 
+    return {
+        "message": "Expense saved successfully",
+        "expense": saved_expense
+    }
