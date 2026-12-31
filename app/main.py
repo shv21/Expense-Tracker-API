@@ -76,7 +76,17 @@ async def global_exception_handler(request: Request, exc: Exception):
     )
 
 
-# --- Health Check ---
+# --- Root & Health Check ---
+@app.get("/", tags=["System"])
+def root():
+    """API landing endpoint so the base URL does not return 404."""
+    return {
+        "message": "Expense Tracker API is running",
+        "docs": "/docs",
+        "health": "/health",
+    }
+
+
 @app.get("/health", tags=["System"])
 def health_check():
     """Health check endpoint to verify backend status."""

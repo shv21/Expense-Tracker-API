@@ -5,7 +5,12 @@ import threading
 
 # Root and data directory configuration
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_DATA_DIR = PROJECT_DIR / "data"
+# On Vercel the project filesystem is read-only, so use writable /tmp instead.
+# Note: /tmp is ephemeral and data may reset between cold starts.
+if os.environ.get("VERCEL"):
+    DEFAULT_DATA_DIR = Path("/tmp/expense_tracker_data")
+else:
+    DEFAULT_DATA_DIR = PROJECT_DIR / "data"
 
 # Allow custom data directory via environment variable (useful for testing and containerization)
 DATA_DIR = Path(os.environ.get("EXPENSE_DATA_DIR", str(DEFAULT_DATA_DIR)))
